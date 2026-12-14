@@ -16,6 +16,19 @@ orgs.newOrg('technology.m2e', 'eclipse-m2e') {
       value: "pass:bots/technology.m2e/gitlab.eclipse.org/api-token",
     },
   ],
+  actions_policies+: [
+    orgs.newOrgActionsPolicy('allow-pull-request-target') {
+      include_repo_names: [
+        "m2e-core"
+      ],
+      include_workflows: [
+        ".github/workflows/backport.yml"
+      ],
+      allowed_events: [
+        "pull_request_target"
+      ],
+    },
+  ],
   _repositories+:: [
     orgs.newRepo('.github') {
       allow_merge_commit: true,
